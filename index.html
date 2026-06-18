@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第二十一课 语法 Lesson 21 Grammar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Sans+Thai:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c1a24;
+    --paper:#faf6ee;
+    --maroon:#7a2e2e;
+    --maroon-dk:#5a1f1f;
+    --gold:#c9952c;
+    --jade:#2f6b5e;
+    --jade-dk:#234f45;
+    --sky:#2e5f8a;
+    --line:#e3d8c2;
+    --card:#ffffff;
+    --soft:#f3ebd9;
+    --danger:#a33b2e;
+    --shadow: 0 10px 30px rgba(60,40,20,0.12);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Noto Sans Thai','Noto Sans SC',sans-serif;
+    background:
+      radial-gradient(circle at 10% 0%, #fff6e2 0%, transparent 45%),
+      radial-gradient(circle at 90% 100%, #eef3ea 0%, transparent 40%),
+      var(--paper);
+    color:var(--ink);
+    min-height:100vh;
+  }
+  .hanzi{font-family:'Noto Serif SC','Noto Sans SC',serif;}
+
+  /* ---------- App shell ---------- */
+  #app{max-width:980px;margin:0 auto;padding:18px 16px 60px;}
+
+  .topbar{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:10px; margin-bottom:14px;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+  }
+  .brand .mark{
+    width:40px;height:40px;border-radius:10px;
+    background:linear-gradient(135deg,var(--maroon),var(--maroon-dk));
+    display:flex;align-items:center;justify-content:center;
+    color:#fff8e8; font-weight:900; font-size:18px; font-family:'Noto Serif SC',serif;
+    box-shadow:var(--shadow);
+    flex-shrink:0;
+  }
+  .brand h1{font-size:15px;margin:0;line-height:1.3;font-weight:700;}
+  .brand p{margin:0;font-size:11px;color:#7a7264;}
+
+  .progress-track{
+    height:6px;border-radius:6px;background:var(--line);
+    overflow:hidden; margin:4px 0 18px;
+  }
+  .progress-fill{
+    height:100%; background:linear-gradient(90deg,var(--gold),var(--maroon));
+    width:0%; transition:width .4s ease;
+  }
+
+  .navchips{
+    display:flex; gap:6px; overflow-x:auto; padding-bottom:6px; margin-bottom:6px;
+    scrollbar-width:none;
+  }
+  .navchips::-webkit-scrollbar{display:none;}
+  .navchip{
+    flex-shrink:0; font-size:11px; padding:6px 10px; border-radius:999px;
+    background:var(--card); border:1px solid var(--line); color:#8a8071;
+    cursor:pointer; font-weight:500; white-space:nowrap;
+    transition:all .2s;
+  }
+  .navchip.active{
+    background:var(--maroon); color:#fff8e8; border-color:var(--maroon);
+  }
+  .navchip.done::after{content:" ✓"; color:#7bc99a;}
+  .navchip.active.done::after{color:#ffe8b0;}
+
+  /* ---------- Slide card ---------- */
+  .slide{
+    background:var(--card);
+    border-radius:18px;
+    box-shadow:var(--shadow);
+    border:1px solid var(--line);
+    padding:22px 20px 24px;
+    min-height:420px;
+    animation:rise .35s ease;
+  }
+  @keyframes rise{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:11px; font-weight:700; letter-spacing:.04em;
+    color:var(--maroon); text-transform:uppercase;
+    background:var(--soft); padding:4px 10px; border-radius:999px;
+    margin-bottom:10px;
+  }
+  .slide h2{
+    font-size:26px; margin:0 0 4px; font-weight:900;
+    font-family:'Noto Serif SC',serif; color:var(--ink);
+    display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
+  }
+  .slide h2 .pinyin{font-size:13px; font-weight:500; color:#a8957a; font-family:'Noto Sans Thai',sans-serif;}
+  .slide .subtitle{font-size:13.5px; color:#5c5346; margin:0 0 18px; line-height:1.55;}
+
+  .explain-box{
+    background:var(--soft); border-left:4px solid var(--gold);
+    border-radius:10px; padding:14px 14px; margin-bottom:16px;
+    font-size:14px; line-height:1.75;
+  }
+  .explain-box b{color:var(--maroon-dk);}
+
+  .formula{
+    display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
+    gap:8px; background:linear-gradient(135deg,#fff,#fbf3e2);
+    border:1.5px dashed var(--gold); border-radius:12px;
+    padding:14px 12px; margin:14px 0; font-size:15px; font-weight:700;
+  }
+  .formula .seg{padding:5px 10px; border-radius:8px;}
+  .formula .t1{background:#e6eef0; color:var(--jade-dk);}
+  .formula .t2{background:#f3e3e3; color:var(--maroon-dk);}
+  .formula .t3{background:#eef0e6; color:#5c6b2f;}
+  .formula .plus{color:#b8aa8c; font-weight:400;}
+
+  .ex-list{display:flex; flex-direction:column; gap:10px; margin:14px 0;}
+  .ex{
+    background:#fff; border:1px solid var(--line); border-radius:12px;
+    padding:12px 14px;
+  }
+  .ex .zh{font-size:18px; font-weight:600; margin-bottom:3px;}
+  .ex .zh .hl{color:var(--maroon); border-bottom:2px solid var(--gold); padding-bottom:1px;}
+  .ex .py{font-size:12.5px; color:#9b8f78; margin-bottom:4px;}
+  .ex .th{font-size:13px; color:#5c6b2f; font-weight:500;}
+
+  .wrong-box{
+    background:#fdf0ee; border:1px solid #f0c9c2; border-radius:12px;
+    padding:10px 14px; margin-top:14px; font-size:13.5px;
+  }
+  .wrong-box .zh{color:var(--danger); font-weight:600; text-decoration:line-through; font-size:16px;}
+  .wrong-box .lbl{font-size:11px; font-weight:700; color:var(--danger); text-transform:uppercase; letter-spacing:.03em;}
+
+  /* clock visual */
+  .clock-wrap{display:flex; justify-content:center; margin:8px 0 18px;}
+  .clockface{
+    position:relative; width:170px; height:170px; border-radius:50%;
+    background:radial-gradient(circle, #fff 60%, #fbeede 100%);
+    border:6px solid var(--maroon);
+    box-shadow:inset 0 0 0 2px #fff, var(--shadow);
+  }
+  .tick{position:absolute; width:2px; height:10px; background:#cdbfa0; left:50%; top:4px; transform-origin:1px 81px;}
+  .num{
+    position:absolute; font-size:13px; font-weight:700; color:#5c5346;
+    width:20px; height:20px; display:flex; align-items:center; justify-content:center;
+  }
+  .hand{
+    position:absolute; left:50%; top:50%; background:var(--ink); border-radius:3px;
+    transform-origin:50% 100%;
+  }
+  .hand.hour{width:5px; height:42px; margin-left:-2.5px; margin-top:-42px; background:var(--maroon-dk);}
+  .hand.min{width:3px; height:60px; margin-left:-1.5px; margin-top:-60px; background:var(--jade-dk);}
+  .clock-center{
+    position:absolute; left:50%; top:50%; width:10px; height:10px; margin-left:-5px; margin-top:-5px;
+    background:var(--gold); border-radius:50%; z-index:5;
+  }
+
+  /* time table */
+  .time-table{width:100%; border-collapse:collapse; margin:12px 0 18px; font-size:14px;}
+  .time-table th{
+    background:var(--maroon); color:#fff8e8; padding:8px 6px; font-size:12px;
+    font-weight:600;
+  }
+  .time-table td{padding:9px 6px; text-align:center; border-bottom:1px solid var(--line);}
+  .time-table tr:nth-child(even) td{background:#fbf6ec;}
+  .time-table .clock-time{font-weight:700; color:var(--sky); font-family:'Noto Sans Thai',sans-serif;}
+  .time-table .zh-time{font-weight:700; font-size:16px;}
+
+  /* day-period diagram */
+  .periods{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin:14px 0;
+  }
+  .period-chip{
+    background:#fff; border:1px solid var(--line); border-radius:10px;
+    padding:8px 10px; font-size:12.5px; text-align:center;
+  }
+  .period-chip .zh{font-weight:700; font-size:15px; display:block;}
+  .period-chip .py{color:#9b8f78; font-size:10.5px; display:block; margin:2px 0;}
+  .period-chip .th{color:#5c6b2f; font-size:11.5px;}
+
+  /* ---------- Quiz ---------- */
+  .quiz-progress{font-size:12px; color:#9b8f78; margin-bottom:6px; font-weight:600;}
+  .q-card{margin-top:4px;}
+  .q-prompt{
+    font-size:18px; font-weight:700; line-height:1.6; margin-bottom:6px;
+  }
+  .q-sub{font-size:13px; color:#7a7264; margin-bottom:16px;}
+  .choices{display:flex; flex-direction:column; gap:10px;}
+  .choice{
+    text-align:left; padding:13px 14px; border-radius:12px;
+    border:1.5px solid var(--line); background:#fff;
+    font-size:15.5px; font-weight:500; cursor:pointer;
+    transition:all .15s; font-family:inherit; color:var(--ink);
+  }
+  .choice:hover:not(:disabled){border-color:var(--gold); background:#fffaf0;}
+  .choice.correct{background:#eaf6ee; border-color:#5fae7c; color:#235c3a; font-weight:700;}
+  .choice.incorrect{background:#fdeceb; border-color:var(--danger); color:var(--danger);}
+  .choice:disabled{cursor:default;}
+
+  .feedback{
+    margin-top:14px; padding:12px 14px; border-radius:10px; font-size:13.5px; line-height:1.6;
+    display:none;
+  }
+  .feedback.show{display:block; animation:rise .3s ease;}
+  .feedback.good{background:#eaf6ee; color:#235c3a; border:1px solid #bfe2cc;}
+  .feedback.bad{background:#fdeceb; color:#8a2a20; border:1px solid #f0c9c2;}
+
+  /* drag/order builder for sentence ordering */
+  .order-zone{
+    display:flex; flex-wrap:wrap; gap:8px; min-height:54px;
+    background:#fbf6ec; border:1.5px dashed #d9c79a; border-radius:12px;
+    padding:10px; margin-bottom:12px;
+  }
+  .order-bank{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;}
+  .tile{
+    padding:9px 13px; border-radius:9px; background:#fff; border:1.5px solid var(--line);
+    font-size:16px; font-weight:600; cursor:pointer; user-select:none;
+    transition:all .15s;
+  }
+  .tile:hover{border-color:var(--gold);}
+  .tile.placed{opacity:.35; cursor:not-allowed;}
+  .tile.in-zone{background:var(--soft); border-color:var(--gold);}
+
+  /* fill blank */
+  .fill-row{display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:18px; font-weight:600; margin-bottom:16px;}
+  .blank-input{
+    width:90px; padding:7px 8px; border:none; border-bottom:3px solid var(--gold);
+    font-size:18px; font-weight:700; text-align:center; background:#fffaf0;
+    border-radius:4px 4px 0 0; font-family:'Noto Sans SC',sans-serif;
+  }
+  .blank-input:focus{outline:none; border-bottom-color:var(--maroon);}
+
+  /* buttons */
+  .btnrow{display:flex; gap:10px; margin-top:18px; flex-wrap:wrap;}
+  .btn{
+    padding:11px 18px; border-radius:10px; border:none; font-weight:700; font-size:14px;
+    cursor:pointer; font-family:inherit; transition:transform .12s, box-shadow .12s;
+  }
+  .btn:active{transform:scale(.97);}
+  .btn-primary{background:linear-gradient(135deg,var(--maroon),var(--maroon-dk)); color:#fff8e8; box-shadow:0 6px 16px rgba(122,46,46,.28);}
+  .btn-ghost{background:#fff; color:var(--maroon); border:1.5px solid var(--maroon);}
+  .btn:disabled{opacity:.4; cursor:not-allowed;}
+
+  .bottomnav{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-top:18px; gap:10px;
+  }
+  .navbtn{
+    flex:1; padding:13px; border-radius:12px; border:none; font-weight:700;
+    font-size:14px; cursor:pointer; font-family:inherit;
+  }
+  .navbtn.prev{background:#fff; color:#7a7264; border:1.5px solid var(--line);}
+  .navbtn.next{background:linear-gradient(135deg,var(--jade),var(--jade-dk)); color:#fff;}
+  .navbtn:disabled{opacity:.35; cursor:not-allowed;}
+
+  .score-pill{
+    display:inline-flex; align-items:center; gap:6px; background:var(--soft);
+    padding:5px 12px; border-radius:999px; font-size:12px; font-weight:700; color:var(--maroon-dk);
+  }
+
+  /* summary screen */
+  .summary-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:16px 0;}
+  .summary-card{
+    background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px;
+    text-align:center;
+  }
+  .summary-card .num{font-size:26px; font-weight:900; color:var(--jade-dk);}
+  .summary-card .lbl{font-size:11.5px; color:#9b8f78; font-weight:600;}
+
+  @media (max-width:480px){
+    .slide{padding:18px 14px 20px;}
+    .slide h2{font-size:22px;}
+    .periods{grid-template-columns:repeat(2,1fr);}
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+(function(){
+
+/* ============== DATA ============== */
+
+const slides = [
+  {type:'cover'},
+  {type:'time-intro'},
+  {type:'time-table'},
+  {type:'time-quiz'},
+  {type:'time-order-quiz'},
+  {type:'time-role-quiz'},
+  {type:'hou-zh'},     // 以后
+  {type:'ranhou'},     // 然后
+  {type:'hou-quiz'},
+  {type:'location-rule'},
+  {type:'location-quiz'},
+  {type:'men-rule'},
+  {type:'men-quiz'},
+  {type:'summary'},
+];
+
+let current = 0;
+const completed = new Set();
+
+/* ============== HELPERS ============== */
+function el(tag, cls, html){
+  const e = document.createElement(tag);
+  if(cls) e.className = cls;
+  if(html !== undefined) e.innerHTML = html;
+  return e;
+}
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+/* ============== RENDER SHELL ============== */
+function renderShell(){
+  const app = document.getElementById('app');
+  app.innerHTML = '';
+
+  const top = el('div','topbar');
+  const brand = el('div','brand');
+  brand.appendChild(el('div','mark','文'));
+  const bt = el('div','');
+  bt.appendChild(el('h1',null,'第二十一课 · 语法重点'));
+  bt.appendChild(el('p',null,'Lesson 21 Grammar · ไวยากรณ์บทที่ 21'));
+  brand.appendChild(bt);
+  top.appendChild(brand);
+  const scorePill = el('div','score-pill','⭐ ' + completed.size + '/' + slides.filter(s=>s.type.includes('quiz')).length);
+  scorePill.id = 'scorePill';
+  top.appendChild(scorePill);
+  app.appendChild(top);
+
+  const track = el('div','progress-track');
+  const fill = el('div','progress-fill');
+  fill.style.width = (((current+1)/slides.length)*100) + '%';
+  track.appendChild(fill);
+  app.appendChild(track);
+
+  const chipNames = ['เริ่ม','เวลา','ตาราง','ตอบ-เวลา','เรียงคำ','บทบาท','以后','然后','ตอบ-以后然后','这儿/那儿','ตอบ-สถานที่','们','ตอบ-们','สรุป'];
+  const chips = el('div','navchips');
+  slides.forEach((s,i)=>{
+    const c = el('button','navchip' + (i===current?' active':'') + (completed.has(i)?' done':''), chipNames[i]);
+    c.onclick = ()=>{ current=i; renderShell(); };
+    chips.appendChild(c);
+  });
+  app.appendChild(chips);
+
+  const slideHolder = el('div','slide');
+  slideHolder.id = 'slideHolder';
+  app.appendChild(slideHolder);
+  renderSlide(slides[current], slideHolder);
+
+  const nav = el('div','bottomnav');
+  const prevBtn = el('button','navbtn prev','← ก่อนหน้า');
+  prevBtn.disabled = current===0;
+  prevBtn.onclick = ()=>{ if(current>0){current--; renderShell();} };
+  const nextBtn = el('button','navbtn next', current===slides.length-1 ? 'เสร็จสิ้น 🎉' : 'ถัดไป →');
+  nextBtn.onclick = ()=>{ if(current<slides.length-1){current++; renderShell();} else { current=0; renderShell(); } };
+  nav.appendChild(prevBtn);
+  nav.appendChild(nextBtn);
+  app.appendChild(nav);
+}
+
+function markDone(i){
+  completed.add(i);
+  const pill = document.getElementById('scorePill');
+  if(pill) pill.innerHTML = '⭐ ' + completed.size + '/' + slides.filter(s=>s.type.includes('quiz')).length;
+  const chips = document.querySelectorAll('.navchip');
+  if(chips[i]) chips[i].classList.add('done');
+}
+
+/* ============== SLIDE RENDERERS ============== */
+
+function renderSlide(s, host){
+  host.innerHTML = '';
+  switch(s.type){
+    case 'cover': return renderCover(host);
+    case 'time-intro': return renderTimeIntro(host);
+    case 'time-table': return renderTimeTable(host);
+    case 'time-quiz': return renderTimeQuiz(host);
+    case 'time-order-quiz': return renderTimeOrderQuiz(host);
+    case 'time-role-quiz': return renderTimeRoleQuiz(host);
+    case 'hou-zh': return renderHouYihou(host);
+    case 'ranhou': return renderRanhou(host);
+    case 'hou-quiz': return renderHouQuiz(host);
+    case 'location-rule': return renderLocationRule(host);
+    case 'location-quiz': return renderLocationQuiz(host);
+    case 'men-rule': return renderMenRule(host);
+    case 'men-quiz': return renderMenQuiz(host);
+    case 'summary': return renderSummary(host);
+  }
+}
+
+/* ---------- COVER ---------- */
+function renderCover(host){
+  host.appendChild(el('div','eyebrow','第二十一课 · Lesson 21'));
+  host.appendChild(el('h2',null,'我们明天<span class="pinyin">wǒmen míngtiān</span><br>七点一刻出发'));
+  host.appendChild(el('p','subtitle','Tomorrow we\'ll depart at a quarter past seven — พรุ่งนี้เราจะออกเดินทางเจ็ดโมงสิบห้านาที'));
+
+  const box = el('div','explain-box','สไลด์นี้จะพาไปทบทวน <b>4 จุดไวยากรณ์สำคัญ</b> ของบทที่ 21:');
+  host.appendChild(box);
+
+  const list = el('div','periods');
+  const topics = [
+    ['⏰','การบอกเวลา','点 / 刻 / 分'],
+    ['➡️','ลำดับเหตุการณ์','以后 vs 然后'],
+    ['📍','กรรมที่เป็นบุคคล','这儿 / 那儿'],
+    ['👥','พหูพจน์','们 ใช้เมื่อไหร่']
+  ];
+  topics.forEach(t=>{
+    const c = el('div','period-chip');
+    c.innerHTML = '<span class="zh">'+t[0]+' '+t[1]+'</span><span class="th">'+t[2]+'</span>';
+    list.appendChild(c);
+  });
+  host.appendChild(list);
+
+  const box2 = el('div','explain-box','กดปุ่ม <b>"ถัดไป"</b> ด้านล่าง หรือแถบหัวข้อด้านบนเพื่อเลือกหัวข้อที่ต้องการทบทวน แต่ละหัวข้อมีคำอธิบาย ตัวอย่างประโยค และแบบฝึกหัดให้ทำด้วยตนเอง');
+  host.appendChild(box2);
+}
+
+/* ---------- TIME INTRO ---------- */
+function renderTimeIntro(host){
+  host.appendChild(el('div','eyebrow','语法 1 · Expressing Time'));
+  host.appendChild(el('h2',null,'时间的表达 <span class="pinyin">shíjiān de biǎodá</span>'));
+  host.appendChild(el('p','subtitle','การแสดงเวลาในภาษาจีน ใช้คำว่า 点 (โมง/นาฬิกา) 刻 (15 นาที) และ 分 (นาที)'));
+
+  // clock visual
+  const cw = el('div','clock-wrap');
+  const face = el('div','clockface');
+  for(let i=0;i<60;i++){
+    const t = el('div','tick');
+    t.style.transform = 'rotate(' + (i*6) + 'deg)';
+    if(i%5===0){ t.style.height='14px'; t.style.background='#7a2e2e'; }
+    face.appendChild(t);
+  }
+  const nums = [12,1,2,3,4,5,6,7,8,9,10,11];
+  const radius = 68;
+  nums.forEach((n,i)=>{
+    const angle = (i*30 - 90) * Math.PI/180;
+    const x = 85 + radius*Math.cos(angle) - 10;
+    const y = 85 + radius*Math.sin(angle) - 10;
+    const ne = el('div','num',n);
+    ne.style.left = x+'px'; ne.style.top = y+'px';
+    face.appendChild(ne);
+  });
+  const hourHand = el('div','hand hour');
+  hourHand.style.transform = 'rotate(217deg)';
+  const minHand = el('div','hand min');
+  minHand.style.transform = 'rotate(90deg)';
+  face.appendChild(hourHand);
+  face.appendChild(minHand);
+  face.appendChild(el('div','clock-center'));
+  cw.appendChild(face);
+  host.appendChild(cw);
+
+  const box = el('div','explain-box');
+  box.innerHTML = 'ถามเวลาว่า: <b>现在几点？</b> (xiànzài jǐ diǎn?) — ตอนนี้กี่โมง?<br>ตอบว่า: <b>现在七点一刻。</b> (xiànzài qī diǎn yí kè.) — ตอนนี้เจ็ดโมงสิบห้านาที';
+  host.appendChild(box);
+
+  const exList = el('div','ex-list');
+  const examples = [
+    ['A：现在几点？','xiànzài jǐ diǎn?','ตอนนี้กี่โมง?'],
+    ['B：现在<span class="hl">七点一刻</span>。','xiànzài qī diǎn yí kè.','ตอนนี้เจ็ดโมงสิบห้านาที']
+  ];
+  examples.forEach(([zh,py,th])=>{
+    const e = el('div','ex');
+    e.innerHTML = '<div class="zh">'+zh+'</div><div class="py">'+py+'</div><div class="th">🇹🇭 '+th+'</div>';
+    exList.appendChild(e);
+  });
+  host.appendChild(exList);
+
+  const periods = el('div','periods');
+  const pdata = [
+    ['早上','zǎoshang','เช้า'],['上午','shàngwǔ','ก่อนเที่ยง'],
+    ['中午','zhōngwǔ','เที่ยง'],['下午','xiàwǔ','บ่าย'],
+    ['晚上','wǎnshang','เย็น/ค่ำ'],['凌晨','língchén','ตีๆ/เช้ามืด']
+  ];
+  pdata.forEach(([zh,py,th])=>{
+    const c = el('div','period-chip');
+    c.innerHTML = '<span class="zh">'+zh+'</span><span class="py">'+py+'</span><span class="th">'+th+'</span>';
+    periods.appendChild(c);
+  });
+  host.appendChild(periods);
+}
+
+/* ---------- TIME TABLE ---------- */
+function renderTimeTable(host){
+  host.appendChild(el('div','eyebrow','语法 1 · 时刻表 Time Table'));
+  host.appendChild(el('h2',null,'点 · 刻 · 分'));
+  host.appendChild(el('p','subtitle','ตารางเทียบเวลานาฬิกากับการอ่านภาษาจีน ลองอ่านออกเสียงตามทีละแถว'));
+
+  const table = el('table','time-table');
+  table.innerHTML = '<tr><th>นาฬิกา</th><th>ภาษาจีน</th><th>หมายเหตุ</th></tr>';
+  const rows = [
+    ['8:00','八点','o\'clock เต็ม'],
+    ['8:05','八点零五（分）','零 ใส่หน้าเลขนาทีเดียว'],
+    ['8:15','八点一刻 / 八点十五（分）','刻 = 15 นาที'],
+    ['8:30','八点半 / 八点三十（分）','半 = ครึ่ง'],
+    ['8:45','八点三刻 / 差一刻九点','差一刻 = อีก 15 นาทีถึง'],
+    ['8:55','八点五十五（分）/ 差五分九点','差…分… = อีก…นาทีถึง']
+  ];
+  rows.forEach(([t,zh,note])=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td class="clock-time">'+t+'</td><td class="zh-time">'+zh+'</td><td style="font-size:11.5px;color:#7a7264;">'+note+'</td>';
+    table.appendChild(tr);
+  });
+  host.appendChild(table);
+
+  const box = el('div','explain-box','<b>ลำดับการเรียงเวลา:</b> ภาษาจีนเรียงจากหน่วยใหญ่ไปหน่วยเล็ก เสมอ — ปี → เดือน → วัน → โมง(钟) → นาที');
+  host.appendChild(box);
+
+  const formula = el('div','formula');
+  formula.innerHTML = '<span class="seg t1">年</span><span class="plus">→</span><span class="seg t2">月</span><span class="plus">→</span><span class="seg t3">日</span><span class="plus">→</span><span class="seg t1">点</span><span class="plus">→</span><span class="seg t2">分</span>';
+  host.appendChild(formula);
+
+  const exList = el('div','ex-list');
+  [
+    ['1949年10月1日上午八点二十分','1949 nián 10 yuè 1 rì shàngwǔ bā diǎn èrshí fēn','วันที่ 1 ตุลาคม 1949 แปดโมงยี่สิบนาที (ก่อนเที่ยง)'],
+    ['2016年3月25日晚上十点半','2016 nián 3 yuè 25 rì wǎnshang shí diǎn bàn','วันที่ 25 มีนาคม 2016 สี่ทุ่มครึ่ง']
+  ].forEach(([zh,py,th])=>{
+    const e = el('div','ex');
+    e.innerHTML = '<div class="zh" style="font-size:15px;">'+zh+'</div><div class="py">'+py+'</div><div class="th">🇹🇭 '+th+'</div>';
+    exList.appendChild(e);
+  });
+  host.appendChild(exList);
+}
+
+/* ---------- TIME QUIZ (multiple choice reading clock) ---------- */
+const timeQuizData = [
+  {clock:'9:15', correct:'九点一刻', choices:['九点一刻','九点半','九点三刻','九点零五']},
+  {clock:'6:30', correct:'六点半', choices:['六点一刻','六点半','六点三刻','七点']},
+  {clock:'8:45', correct:'差一刻九点', choices:['八点零五','差一刻九点','九点一刻','八点半']},
+  {clock:'11:05', correct:'十一点零五（分）', choices:['十一点零五（分）','十一点半','十一点一刻','十点五十五']}
+];
+
+function renderTimeQuiz(host){
+  host.appendChild(el('div','eyebrow','แบบฝึกหัด 1 · อ่านเวลา'));
+  host.appendChild(el('h2',null,'选择正确的时间 <span class="pinyin">เลือกคำอ่านเวลาที่ถูกต้อง</span>'));
+
+  let idx = 0, correctCount = 0;
+  const body = el('div','q-card');
+  host.appendChild(body);
+
+  function renderQ(){
+    body.innerHTML = '';
+    body.appendChild(el('div','quiz-progress','ข้อ ' + (idx+1) + ' / ' + timeQuizData.length));
+    const q = timeQuizData[idx];
+    body.appendChild(el('div','q-prompt', '🕐 ' + q.clock + ' น. ตรงกับข้อใด?'));
+    const choices = el('div','choices');
+    const opts = shuffle(q.choices);
+    const fb = el('div','feedback');
+    opts.forEach(opt=>{
+      const b = el('button','choice', opt);
+      b.onclick = ()=>{
+        const buttons = choices.querySelectorAll('button');
+        buttons.forEach(bt=>bt.disabled=true);
+        if(opt === q.correct){
+          b.classList.add('correct');
+          correctCount++;
+          fb.className = 'feedback good show';
+          fb.innerHTML = '✅ ถูกต้อง! <b>' + q.correct + '</b> คือคำอ่านที่เหมาะสมที่สุด';
+        } else {
+          b.classList.add('incorrect');
+          buttons.forEach(bt=>{ if(bt.textContent===q.correct) bt.classList.add('correct'); });
+          fb.className = 'feedback bad show';
+          fb.innerHTML = '❌ ยังไม่ถูก คำตอบที่ถูกคือ <b>' + q.correct + '</b>';
+        }
+        nextBtn.disabled = false;
+      };
+      choices.appendChild(b);
+    });
+    body.appendChild(choices);
+    body.appendChild(fb);
+
+    const btnrow = el('div','btnrow');
+    const nextBtn = el('button','btn btn-primary', idx<timeQuizData.length-1 ? 'ข้อต่อไป' : 'ดูผลลัพธ์');
+    nextBtn.disabled = true;
+    nextBtn.onclick = ()=>{
+      if(idx < timeQuizData.length-1){ idx++; renderQ(); }
+      else {
+        body.innerHTML = '';
+        body.appendChild(el('div','q-prompt','🎉 ทำเสร็จแล้ว! ได้ ' + correctCount + ' / ' + timeQuizData.length + ' ข้อ'));
+        markDone(slidesIndexOfType('time-quiz'));
+      }
+    };
+    btnrow.appendChild(nextBtn);
+    body.appendChild(btnrow);
+  }
+  renderQ();
+}
+
+function slidesIndexOfType(t){
+  for(let i=0;i<slides.length;i++){ if(slides[i].type===t) return i; }
+  return -1;
+}
+
+/* ---------- TIME ORDER QUIZ (sentence ordering: largest→smallest unit) ---------- */
+function renderTimeOrderQuiz(host){
+  host.appendChild(el('div','eyebrow','แบบฝึกหัด 2 · เรียงลำดับ'));
+  host.appendChild(el('h2',null,'排列顺序 <span class="pinyin">เรียงคำให้ถูกลำดับ</span>'));
+  host.appendChild(el('p','subtitle','แตะคำศัพท์ตามลำดับ จากหน่วยเวลาใหญ่ → เล็ก (年 → 月 → 日 → 点 → 分)'));
+
+  const target = ['2024年','5月','20日','下午','三点','十分'];
+  const targetTh = 'วันที่ 20 พฤษภาคม 2024 บ่ายสามโมงสิบนาที';
+  let placed = [];
+
+  const zone = el('div','order-zone');
+  const bank = el('div','order-bank');
+  const fb = el('div','feedback');
+  const btnrow = el('div','btnrow');
+
+  host.appendChild(el('div','q-sub','🧩 คลังคำศัพท์ — แตะเพื่อวางเรียงในช่องด้านบน'));
+  host.appendChild(zone);
+  host.appendChild(bank);
+  host.appendChild(fb);
+
+  const shuffled = shuffle(target);
+  const tiles = [];
+  shuffled.forEach(word=>{
+    const tile = el('button','tile', word);
+    tile.onclick = ()=>{
+      if(tile.classList.contains('placed')) return;
+      tile.classList.add('placed');
+      placed.push(word);
+      const zTile = el('div','tile in-zone', word);
+      zTile.onclick = ()=>{
+        zone.removeChild(zTile);
+        placed = placed.filter(w=>w!==word);
+        tile.classList.remove('placed');
+        fb.className = 'feedback';
+      };
+      zone.appendChild(zTile);
+      checkBtn.disabled = placed.length !== target.length;
+    };
+    tiles.push(tile);
+    bank.appendChild(tile);
+  });
+
+  const checkBtn = el('button','btn btn-primary','ตรวจคำตอบ');
+  checkBtn.disabled = true;
+  const resetBtn = el('button','btn btn-ghost','ล้างคำตอบ');
+  resetBtn.onclick = ()=>{
+    placed = [];
+    zone.innerHTML = '';
+    tiles.forEach(t=>t.classList.remove('placed'));
+    checkBtn.disabled = true;
+    fb.className = 'feedback';
+  };
+  checkBtn.onclick = ()=>{
+    const isCorrect = placed.join('') === target.join('');
+    if(isCorrect){
+      fb.className = 'feedback good show';
+      fb.innerHTML = '✅ ถูกต้อง! <b>'+target.join('')+'</b><br>🇹🇭 '+targetTh;
+      markDone(slidesIndexOfType('time-order-quiz'));
+    } else {
+      fb.className = 'feedback bad show';
+      fb.innerHTML = '❌ ลำดับยังไม่ถูก ลองดูใหม่ — เริ่มจากปี (年) แล้วไล่ไปหน่วยเล็กลง';
+    }
+  };
+  btnrow.appendChild(checkBtn);
+  btnrow.appendChild(resetBtn);
+  host.appendChild(btnrow);
+}
+
+/* ---------- TIME ROLE QUIZ (subject/predicate/attributive/adverbial) ---------- */
+const roleQuizData = [
+  {sentence:'<span class="hl">八点半</span>来。', role:'主语 (Subject)', choices:['主语 (Subject)','谓语 (Predicate)','定语 (Attributive)','状语 (Adverbial)']},
+  {sentence:'今天<span class="hl">星期五</span>。', role:'谓语 (Predicate)', choices:['主语 (Subject)','谓语 (Predicate)','定语 (Attributive)','状语 (Adverbial)']},
+  {sentence:'我看<span class="hl">晚上七点一刻</span>的电影。', role:'定语 (Attributive)', choices:['主语 (Subject)','谓语 (Predicate)','定语 (Attributive)','状语 (Adverbial)']},
+  {sentence:'我<span class="hl">明天上午</span>有课。', role:'状语 (Adverbial)', choices:['主语 (Subject)','谓语 (Predicate)','定语 (Attributive)','状语 (Adverbial)']}
+];
+
+function renderTimeRoleQuiz(host){
+  host.appendChild(el('div','eyebrow','แบบฝึกหัด 3 · บทบาทในประโยค'));
+  host.appendChild(el('h2',null,'时间词在句中的作用'));
+  host.appendChild(el('p','subtitle','คำบอกเวลาทำหน้าที่อะไรในประโยคนี้? (ดูคำที่ขีดเส้นใต้สีแดง)'));
+
+  let idx=0, correctCount=0;
+  const body = el('div','q-card');
+  host.appendChild(body);
+
+  function renderQ(){
+    body.innerHTML='';
+    body.appendChild(el('div','quiz-progress','ข้อ ' + (idx+1) + ' / ' + roleQuizData.length));
+    const q = roleQuizData[idx];
+    body.appendChild(el('div','q-prompt', q.sentence));
+    const choices = el('div','choices');
+    const fb = el('div','feedback');
+    shuffle(q.choices).forEach(opt=>{
+      const b = el('button','choice',opt);
+      b.onclick=()=>{
+        choices.querySelectorAll('button').forEach(bt=>bt.disabled=true);
+        if(opt===q.role){
+          b.classList.add('correct'); correctCount++;
+          fb.className='feedback good show';
+          fb.innerHTML='✅ ถูกต้อง! ทำหน้าที่เป็น <b>'+q.role+'</b>';
+        } else {
+          b.classList.add('incorrect');
+          choices.querySelectorAll('button').forEach(bt=>{ if(bt.textContent===q.role) bt.classList.add('correct');});
+          fb.className='feedback bad show';
+          fb.innerHTML='❌ ที่ถูกคือ <b>'+q.role+'</b>';
+        }
+        nextBtn.disabled=false;
+      };
+      choices.appendChild(b);
+    });
+    body.appendChild(choices);
+    body.appendChild(fb);
+    const btnrow = el('div','btnrow');
+    const nextBtn = el('button','btn btn-primary', idx<roleQuizData.length-1?'ข้อต่อไป':'ดูผลลัพธ์');
+    nextBtn.disabled=true;
+    nextBtn.onclick=()=>{
+      if(idx<roleQuizData.length-1){idx++; renderQ();}
+      else{
+        body.innerHTML='';
+        body.appendChild(el('div','q-prompt','🎉 เสร็จแล้ว! ได้ '+correctCount+' / '+roleQuizData.length+' ข้อ'));
+        markDone(slidesIndexOfType('time-role-quiz'));
+      }
+    };
+    btnrow.appendChild(nextBtn);
+    body.appendChild(btnrow);
+  }
+  renderQ();
+}
+
+/* ---------- 以后 ---------- */
+function renderHouYihou(host){
+  host.appendChild(el('div','eyebrow','语法 2 · Sequencing'));
+  host.appendChild(el('h2',null,'以后 <span class="pinyin">yǐhòu</span>'));
+  host.appendChild(el('p','subtitle','แปลว่า "หลังจากนั้น / หลังจาก..." ใช้บอกเหตุการณ์ในอนาคตที่จะเกิดขึ้นหลังจากจุดเวลา หรือเหตุการณ์หนึ่ง'));
+
+  const box = el('div','explain-box','<b>以后</b> = หลังจากนั้น ใช้กับ "เหตุการณ์ในอนาคต" ได้ 2 รูปแบบ:');
+  host.appendChild(box);
+
+  host.appendChild(el('h3',null,'แบบที่ 1: เวลา + 以后'));
+  const f1 = el('div','formula');
+  f1.innerHTML = '<span class="seg t1">เวลา</span><span class="plus">+</span><span class="seg t2">以后</span><span class="plus">+</span><span class="seg t3">เหตุการณ์ที่จะเกิด</span>';
+  host.appendChild(f1);
+
+  const ex1 = el('div','ex-list');
+  const e1 = el('div','ex');
+  e1.innerHTML = '<div class="zh"><span class="hl">三点半</span><span class="hl">以后</span>我们去JAS吧。</div><div class="py">sān diǎn bàn yǐhòu wǒmen qù JAS ba.</div><div class="th">🇹🇭 หลัง 3:30 พวกเราไปแจสกันเถอะ</div>';
+  ex1.appendChild(e1);
+  host.appendChild(ex1);
+
+  host.appendChild(el('h3',null,'แบบที่ 2: เหตุการณ์ + 以后'));
+  const f2 = el('div','formula');
+  f2.innerHTML = '<span class="seg t3">เหตุการณ์ที่ 1</span><span class="plus">+</span><span class="seg t2">以后</span><span class="plus">+</span><span class="seg t1">เหตุการณ์ที่ 2</span>';
+  host.appendChild(f2);
+
+  const ex2 = el('div','ex-list');
+  const e2 = el('div','ex');
+  e2.innerHTML = '<div class="zh">我们吃完晚饭<span class="hl">以后</span>去锻炼身体。</div><div class="py">wǒmen chī wán wǎnfàn yǐhòu qù duànliàn shēntǐ.</div><div class="th">🇹🇭 หลังกินอาหารเย็นเสร็จแล้ว ไปออกกำลังกาย</div>';
+  ex2.appendChild(e2);
+  host.appendChild(ex2);
+
+  const tip = el('div','explain-box','💡 <b>จุดสังเกต:</b> 以后 ใช้ได้ทั้งหลังคำบอกเวลา (เช่น 三点半) และหลังประโยคที่บอกเหตุการณ์ที่ทำเสร็จแล้ว (เช่น 吃完晚饭) — เน้นว่า "หลังจากจุดนั้น" จะเกิดอะไรต่อไป');
+  host.appendChild(tip);
+}
+
+/* ---------- 然后 ---------- */
+function renderRanhou(host){
+  host.appendChild(el('div','eyebrow','语法 2 · Sequencing'));
+  host.appendChild(el('h2',null,'然后 <span class="pinyin">ránhòu</span>'));
+  host.appendChild(el('p','subtitle','แปลว่า "หลังจากนั้น / แล้วก็..." ใช้ "เชื่อม" สองประโยคที่เกิดเรียงลำดับก่อน-หลังกัน'));
+
+  const box = el('div','explain-box','<b>然后</b> ต่างจาก 以后 ตรงที่ใช้เชื่อมประโยคสองประโยคที่มีลำดับเหตุการณ์ <b>ก่อน → หลัง</b> ในประโยคเดียวกันเสมอ ไม่ใช้กับคำบอกเวลาเดี่ยวๆ');
+  host.appendChild(box);
+
+  const f1 = el('div','formula');
+  f1.innerHTML = '<span class="seg t3">เหตุการณ์ที่ 1</span><span class="plus">+</span><span class="seg t2">然后</span><span class="plus">+</span><span class="seg t1">เหตุการณ์ที่ 2</span>';
+  host.appendChild(f1);
+
+  const ex = el('div','ex-list');
+  const e1 = el('div','ex');
+  e1.innerHTML = '<div class="zh">我<span class="hl">先</span>吃饭，<span class="hl">然后</span>去学校。</div><div class="py">wǒ xiān chīfàn, ránhòu qù xuéxiào.</div><div class="th">🇹🇭 ฉันกินข้าวก่อน แล้วค่อยไปโรงเรียน</div>';
+  ex.appendChild(e1);
+  host.appendChild(ex);
+
+  const compareBox = el('div','explain-box');
+  compareBox.innerHTML = '<b>先...然后...</b> = "...ก่อน แล้วค่อย..." — 先 (xiān) แปลว่า "ก่อน" มักใช้คู่กับ 然后 เพื่อเน้นลำดับชัดเจนยิ่งขึ้น';
+  host.appendChild(compareBox);
+
+  const table = el('table','time-table');
+  table.innerHTML = '<tr><th>คำ</th><th>ใช้กับอะไร</th><th>ตัวอย่างโครงสร้าง</th></tr>'+
+    '<tr><td class="zh-time">以后</td><td>เวลา หรือ เหตุการณ์ (ทำหน้าที่คล้าย "หลังจาก...")</td><td>เวลา/เหตุการณ์ + 以后 + เหตุการณ์ใหม่</td></tr>'+
+    '<tr><td class="zh-time">然后</td><td>เชื่อม 2 เหตุการณ์ในประโยคเดียว</td><td>เหตุการณ์ 1 + 然后 + เหตุการณ์ 2</td></tr>';
+  host.appendChild(table);
+}
+
+/* ---------- 以后/然后 quiz (fill the blank) ---------- */
+const houQuizData = [
+  {
+    prompt:'三点半____我们去JAS吧。',
+    sub:'(หลัง 3:30 พวกเราไปแจสกันเถอะ)',
+    correct:'以后',
+    choices:['以后','然后','先','以前']
+  },
+  {
+    prompt:'我先吃饭，____去学校。',
+    sub:'(ฉันกินข้าวก่อน แล้วค่อยไปโรงเรียน)',
+    correct:'然后',
+    choices:['然后','以后','以前','刻']
+  },
+  {
+    prompt:'我们吃完晚饭____去锻炼身体。',
+    sub:'(หลังกินอาหารเย็นเสร็จแล้ว ไปออกกำลังกาย)',
+    correct:'以后',
+    choices:['以后','然后','先','刻']
+  }
+];
+
+function renderHouQuiz(host){
+  host.appendChild(el('div','eyebrow','แบบฝึกหัด 4 · 以后 vs 然后'));
+  host.appendChild(el('h2',null,'选词填空 <span class="pinyin">เติมคำที่ถูกต้อง</span>'));
+  host.appendChild(el('p','subtitle','เลือกคำเติมในช่องว่างให้ถูกต้อง: 以后 หรือ 然后'));
+
+  let idx=0, correctCount=0;
+  const body = el('div','q-card');
+  host.appendChild(body);
+
+  function renderQ(){
+    body.innerHTML='';
+    body.appendChild(el('div','quiz-progress','ข้อ '+(idx+1)+' / '+houQuizData.length));
+    const q = houQuizData[idx];
+    body.appendChild(el('div','q-prompt', q.prompt));
+    body.appendChild(el('div','q-sub', q.sub));
+    const choices = el('div','choices');
+    const fb = el('div','feedback');
+    shuffle(q.choices).forEach(opt=>{
+      const b = el('button','choice',opt);
+      b.onclick=()=>{
+        choices.querySelectorAll('button').forEach(bt=>bt.disabled=true);
+        if(opt===q.correct){
+          b.classList.add('correct'); correctCount++;
+          fb.className='feedback good show';
+          fb.innerHTML='✅ ถูกต้อง! '+q.prompt.replace('____','<b>'+q.correct+'</b>');
+        } else {
+          b.classList.add('incorrect');
+          choices.querySelectorAll('button').forEach(bt=>{if(bt.textContent===q.correct) bt.classList.add('correct');});
+          fb.className='feedback bad show';
+          fb.innerHTML='❌ ที่ถูกคือ <b>'+q.correct+'</b> — '+q.prompt.replace('____','<b>'+q.correct+'</b>');
+        }
+        nextBtn.disabled=false;
+      };
+      choices.appendChild(b);
+    });
+    body.appendChild(choices);
+    body.appendChild(fb);
+    const btnrow = el('div','btnrow');
+    const nextBtn = el('button','btn btn-primary', idx<houQuizData.length-1?'ข้อต่อไป':'ดูผลลัพธ์');
+    nextBtn.disabled=true;
+    nextBtn.onclick=()=>{
+      if(idx<houQuizData.length-1){idx++; renderQ();}
+      else{
+        body.innerHTML='';
+        body.appendChild(el('div','q-prompt','🎉 เสร็จแล้ว! ได้ '+correctCount+' / '+houQuizData.length+' ข้อ'));
+        markDone(slidesIndexOfType('hou-quiz'));
+      }
+    };
+    btnrow.appendChild(nextBtn);
+    body.appendChild(btnrow);
+  }
+  renderQ();
+}
+
+/* ---------- LOCATION RULE (这儿/那儿) ---------- */
+function renderLocationRule(host){
+  host.appendChild(el('div','eyebrow','语法 3 · Location Object'));
+  host.appendChild(el('h2',null,'这儿 / 那儿 <span class="pinyin">zhèr / nàr</span>'));
+  host.appendChild(el('p','subtitle','คำกริยา/บุพบทบอกสถานที่ เช่น 来 去 在 到 从 ต้องมีกรรมที่เป็น "สถานที่" ตามมาเสมอ'));
+
+  const box = el('div','explain-box','คำว่า <b>来 (มา) 去 (ไป) 在 (อยู่ที่) 到 (ถึง) 从 (จาก)</b> มักจะตามด้วยกรรมที่เป็นสถานที่เสมอ เพื่อแสดงทิศทาง ตำแหน่ง จุดหมายปลายทาง หรือจุดเริ่มต้นของการเคลื่อนที่');
+  host.appendChild(box);
+
+  const box2 = el('div','explain-box');
+  box2.innerHTML = '⚠️ <b>แต่ถ้ากรรมนั้นเป็น "บุคคล"</b> (คน) จำเป็นต้องเติม <b>这儿</b> หรือ <b>那儿</b> ไว้หลังคำนามนั้น เพื่อให้กลายเป็นคำที่บอกสถานที่ได้';
+  host.appendChild(box2);
+
+  const formula = el('div','formula');
+  formula.innerHTML = '<span class="seg t1">来/去/在/到/从</span><span class="plus">+</span><span class="seg t2">คน</span><span class="plus">+</span><span class="seg t3">这儿 / 那儿</span>';
+  host.appendChild(formula);
+
+  const ex = el('div','ex-list');
+  [
+    ['她明天来<span class="hl">我这儿</span>。','tā míngtiān lái wǒ zhèr.','พรุ่งนี้เธอจะมาที่ฉัน (ที่ที่ฉันอยู่)'],
+    ['我去<span class="hl">王老师那儿</span>。','wǒ qù Wáng lǎoshī nàr.','ฉันไปที่อาจารย์หวัง (ที่ที่อาจารย์หวังอยู่)']
+  ].forEach(([zh,py,th])=>{
+    const e = el('div','ex');
+    e.innerHTML='<div class="zh">'+zh+'</div><div class="py">'+py+'</div><div class="th">🇹🇭 '+th+'</div>';
+    ex.appendChild(e);
+  });
+  host.appendChild(ex);
+
+  const wrong = el('div','wrong-box');
+  wrong.innerHTML = '<div class="lbl">ผิด ✗</div><div class="zh">我去王老师。</div><div style="font-size:12.5px;color:#7a7264;">ขาด 那儿 ทำให้ "王老师" (ชื่อคน) ไม่สามารถทำหน้าที่เป็นกรรมที่บอกสถานที่ได้</div>';
+  host.appendChild(wrong);
+
+  host.appendChild(el('h3',null,'同学们 <span class="pinyin">tóngxuémen</span> — students/classmates'));
+  const box3 = el('div','explain-box','คำว่า <b>们 (men)</b> ใช้หลังคำสรรพนามหรือคำนามที่หมายถึงคน เพื่อแสดงพหูพจน์');
+  host.appendChild(box3);
+
+  const periods = el('div','periods');
+  ['你们','我们','他们','咱们','老师们','同学们','朋友们'].forEach(w=>{
+    periods.appendChild(el('div','period-chip','<span class="zh">'+w+'</span>'));
+  });
+  host.appendChild(periods);
+}
+
+/* ---------- LOCATION QUIZ ---------- */
+const locQuizData = [
+  {
+    sentence:'她明天来____。',
+    sub:'(พรุ่งนี้เธอจะมาหาฉัน) — "我" เป็นคน ต้องเติมอะไร?',
+    correct:'我这儿',
+    choices:['我这儿','我','这儿','我的']
+  },
+  {
+    sentence:'我去____。',
+    sub:'(ฉันไปหาอาจารย์หวัง)',
+    correct:'王老师那儿',
+    choices:['王老师','王老师那儿','王老师的','那儿王老师']
+  },
+  {
+    sentence:'我常常去朋友____聊天儿。',
+    sub:'(ฉันมักไปคุยเล่นที่บ้านเพื่อน)',
+    correct:'那儿',
+    choices:['那儿','的','们','在']
+  }
+];
+
+function renderLocationQuiz(host){
+  host.appendChild(el('div','eyebrow','แบบฝึกหัด 5 · 这儿/那儿'));
+  host.appendChild(el('h2',null,'补充地点宾语 <span class="pinyin">เติมกรรมสถานที่ให้ครบ</span>'));
+
+  let idx=0, correctCount=0;
+  const body = el('div','q-card');
+  host.appendChild(body);
+
+  function renderQ(){
+    body.innerHTML='';
+    body.appendChild(el('div','quiz-progress','ข้อ '+(idx+1)+' / '+locQuizData.length));
+    const q = locQuizData[idx];
+    body.appendChild(el('div','q-prompt', q.sentence));
+    body.appendChild(el('div','q-sub', q.sub));
+    const choices = el('div','choices');
+    const fb = el('div','feedback');
+    shuffle(q.choices).forEach(opt=>{
+      const b = el('button','choice',opt);
+      b.onclick=()=>{
+        choices.querySelectorAll('button').forEach(bt=>bt.disabled=true);
+        if(opt===q.correct){
+          b.classList.add('correct'); correctCount++;
+          fb.className='feedback good show';
+          fb.innerHTML='✅ ถูกต้อง! '+q.sentence.replace('____','<b>'+q.correct+'</b>');
+        } else {
+          b.classList.add('incorrect');
+          choices.querySelectorAll('button').forEach(bt=>{if(bt.textContent===q.correct) bt.classList.add('correct');});
+          fb.className='feedback bad show';
+          fb.innerHTML='❌ ที่ถูกคือ <b>'+q.correct+'</b>';
+        }
+        nextBtn.disabled=false;
+      };
+      choices.appendChild(b);
+    });
+    body.appendChild(choices);
+    body.appendChild(fb);
+    const btnrow = el('div','btnrow');
+    const nextBtn = el('button','btn btn-primary', idx<locQuizData.length-1?'ข้อต่อไป':'ดูผลลัพธ์');
+    nextBtn.disabled=true;
+    nextBtn.onclick=()=>{
+      if(idx<locQuizData.length-1){idx++; renderQ();}
+      else{
+        body.innerHTML='';
+        body.appendChild(el('div','q-prompt','🎉 เสร็จแล้ว! ได้ '+correctCount+' / '+locQuizData.length+' ข้อ'));
+        markDone(slidesIndexOfType('location-quiz'));
+      }
+    };
+    btnrow.appendChild(nextBtn);
+    body.appendChild(btnrow);
+  }
+  renderQ();
+}
+
+/* ---------- 们 RULE ---------- */
+function renderMenRule(host){
+  host.appendChild(el('div','eyebrow','语法 4 · Plural Marker'));
+  host.appendChild(el('h2',null,'们 <span class="pinyin">men</span>'));
+  host.appendChild(el('p','subtitle','ใช้หลังคำสรรพนามหรือคำนามที่หมายถึงคน เพื่อแสดงพหูพจน์'));
+
+  const box = el('div','explain-box','<b>们</b> ใช้ได้กับสรรพนาม (你们 我们 他们) และคำนามที่หมายถึงคน (老师们 同学们 朋友们) เมื่อต้องการบอกว่ามีมากกว่าหนึ่งคน');
+  host.appendChild(box);
+
+  const box2 = el('div','explain-box');
+  box2.innerHTML = '⚠️ <b>กฎสำคัญ:</b> ถ้าหน้าคำนามมีคำบอกจำนวนอยู่แล้ว (เช่น 三个, 很多) ห้ามเติม 们 ซ้ำอีก เพราะจำนวนถูกระบุไว้ชัดเจนแล้ว';
+  host.appendChild(box2);
+
+  const wrong = el('div','wrong-box');
+  wrong.innerHTML = '<div class="lbl">ผิด ✗</div><div class="zh">三个留学生<u>们</u>。</div><div class="zh" style="margin-top:6px;">我有很多朋友<u>们</u>。</div><div style="font-size:12.5px;color:#7a7264;margin-top:4px;">三个 และ 很多 บอกจำนวนอยู่แล้ว ไม่ต้องเติม 们 ซ้ำซ้อน</div>';
+  host.appendChild(wrong);
+
+  const ex = el('div','ex-list');
+  const e1 = el('div','ex');
+  e1.innerHTML = '<div class="zh">我有很多朋友。</div><div class="th" style="margin-top:2px;">🇹🇭 ฉันมีเพื่อนเยอะมาก (ไม่เติม 们 เพราะมี 很多 บอกจำนวนแล้ว)</div>';
+  ex.appendChild(e1);
+  host.appendChild(ex);
+
+  const formula = el('div','formula');
+  formula.innerHTML = '<span class="seg t2">คำบอกจำนวน</span><span class="plus">+</span><span class="seg t1">คำนาม</span><span class="plus">→</span><span class="seg t3">ห้ามเติม 们</span>';
+  host.appendChild(formula);
+}
+
+/* ---------- 们 QUIZ ---------- */
+const menQuizData = [
+  {sentence:'三个留学生____。', correct:'(ไม่เติมคำใด)', choices:['们','(ไม่เติมคำใด)','的','这儿'], note:'三个 บอกจำนวนแล้ว ห้ามเติม 们'},
+  {sentence:'你____好！', correct:'们', choices:['们','的','这儿','那儿'], note:'你们 = สรรพนามพหูพจน์ ใช้ 们 ได้'},
+  {sentence:'我有很多朋友____。', correct:'(ไม่เติมคำใด)', choices:['们','(ไม่เติมคำใด)','那儿','的'], note:'很多 บอกจำนวนแล้ว ห้ามเติม 们'},
+  {sentence:'老师____明天有课。', correct:'们', choices:['们','的','这儿','那儿'], note:'老师们 = อาจารย์หลายคน (ไม่มีคำบอกจำนวนนำหน้า)'}
+];
+
+function renderMenQuiz(host){
+  host.appendChild(el('div','eyebrow','แบบฝึกหัด 6 · 们'));
+  host.appendChild(el('h2',null,'用不用"们"？ <span class="pinyin">ควรเติม 们 หรือไม่?</span>'));
+
+  let idx=0, correctCount=0;
+  const body = el('div','q-card');
+  host.appendChild(body);
+
+  function renderQ(){
+    body.innerHTML='';
+    body.appendChild(el('div','quiz-progress','ข้อ '+(idx+1)+' / '+menQuizData.length));
+    const q = menQuizData[idx];
+    body.appendChild(el('div','q-prompt', q.sentence));
+    const choices = el('div','choices');
+    const fb = el('div','feedback');
+    shuffle(q.choices).forEach(opt=>{
+      const b = el('button','choice',opt);
+      b.onclick=()=>{
+        choices.querySelectorAll('button').forEach(bt=>bt.disabled=true);
+        if(opt===q.correct){
+          b.classList.add('correct'); correctCount++;
+          fb.className='feedback good show';
+          fb.innerHTML='✅ ถูกต้อง! '+q.note;
+        } else {
+          b.classList.add('incorrect');
+          choices.querySelectorAll('button').forEach(bt=>{if(bt.textContent===q.correct) bt.classList.add('correct');});
+          fb.className='feedback bad show';
+          fb.innerHTML='❌ '+q.note;
+        }
+        nextBtn.disabled=false;
+      };
+      choices.appendChild(b);
+    });
+    body.appendChild(choices);
+    body.appendChild(fb);
+    const btnrow = el('div','btnrow');
+    const nextBtn = el('button','btn btn-primary', idx<menQuizData.length-1?'ข้อต่อไป':'ดูผลลัพธ์');
+    nextBtn.disabled=true;
+    nextBtn.onclick=()=>{
+      if(idx<menQuizData.length-1){idx++; renderQ();}
+      else{
+        body.innerHTML='';
+        body.appendChild(el('div','q-prompt','🎉 เสร็จแล้ว! ได้ '+correctCount+' / '+menQuizData.length+' ข้อ'));
+        markDone(slidesIndexOfType('men-quiz'));
+      }
+    };
+    btnrow.appendChild(nextBtn);
+    body.appendChild(btnrow);
+  }
+  renderQ();
+}
+
+/* ---------- SUMMARY ---------- */
+function renderSummary(host){
+  host.appendChild(el('div','eyebrow','สรุปท้ายบท'));
+  host.appendChild(el('h2',null,'总结 <span class="pinyin">zǒngjié</span> — สรุป'));
+  host.appendChild(el('p','subtitle','ทบทวนสิ่งที่เรียนไปทั้งหมดในบทที่ 21 อีกครั้ง'));
+
+  const quizCount = slides.filter(s=>s.type.includes('quiz')).length;
+  const grid = el('div','summary-grid');
+  const c1 = el('div','summary-card');
+  c1.innerHTML = '<div class="num">'+completed.size+'/'+quizCount+'</div><div class="lbl">แบบฝึกหัดที่ทำ</div>';
+  const c2 = el('div','summary-card');
+  c2.innerHTML = '<div class="num">4</div><div class="lbl">จุดไวยากรณ์</div>';
+  grid.appendChild(c1); grid.appendChild(c2);
+  host.appendChild(grid);
+
+  const table = el('table','time-table');
+  table.innerHTML = '<tr><th>หัวข้อ</th><th>ใจความสำคัญ</th></tr>'+
+    '<tr><td class="zh-time">⏰ เวลา</td><td style="text-align:left;font-size:12.5px;">点/刻/分 และเรียงจากหน่วยใหญ่→เล็ก</td></tr>'+
+    '<tr><td class="zh-time">以后</td><td style="text-align:left;font-size:12.5px;">หลังจาก[เวลา/เหตุการณ์] + เหตุการณ์ใหม่</td></tr>'+
+    '<tr><td class="zh-time">然后</td><td style="text-align:left;font-size:12.5px;">เชื่อมเหตุการณ์ 1 → เหตุการณ์ 2 ในประโยคเดียว</td></tr>'+
+    '<tr><td class="zh-time">这儿/那儿</td><td style="text-align:left;font-size:12.5px;">เติมหลังกรรมที่เป็น "คน" เพื่อให้เป็นกรรมสถานที่</td></tr>'+
+    '<tr><td class="zh-time">们</td><td style="text-align:left;font-size:12.5px;">พหูพจน์ของคน ห้ามใช้ถ้ามีคำบอกจำนวนนำหน้าแล้ว</td></tr>';
+  host.appendChild(table);
+
+  const box = el('div','explain-box','👏 เก่งมาก! กดแถบหัวข้อด้านบนเพื่อย้อนทบทวนหัวข้อใดก็ได้อีกครั้ง หรือกด "ถัดไป" เพื่อเริ่มใหม่จากต้น');
+  host.appendChild(box);
+}
+
+renderShell();
+})();
+</script>
+</body>
+</html>
